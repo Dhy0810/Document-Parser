@@ -19,8 +19,8 @@ export function SummaryCards({ result }: SummaryCardsProps) {
         <CardContent>
           <div className="text-2xl font-bold" data-testid="text-body-type">{currentStatus.classification.labelKo}</div>
           <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <p data-testid="text-current-bmi">BMI: {currentStatus.bmi}</p>
-            <p data-testid="text-current-bodyfat">체지방률: {currentStatus.bodyFatPercentage}%</p>
+            <p data-testid="text-current-bmi">BMI (체질량지수): {currentStatus.bmi}</p>
+            <p data-testid="text-current-bodyfat">체지방률 (몸속 지방 비율): {currentStatus.bodyFatPercentage}%</p>
           </div>
           <p className="mt-2 text-xs text-muted-foreground">
             {currentStatus.classification.description}
@@ -56,7 +56,7 @@ export function SummaryCards({ result }: SummaryCardsProps) {
         <CardContent>
           <div className="text-2xl font-bold" data-testid="text-target-calories">{nutrition.targetCalories}kcal</div>
           <p className="text-xs text-muted-foreground mb-2" data-testid="text-calorie-breakdown">
-            유지 {nutrition.maintenanceCalories} + {nutrition.caloriesSurplus}kcal
+            유지 칼로리 (현재 체중 유지에 필요한 양) {nutrition.maintenanceCalories} + 증량용 {nutrition.caloriesSurplus}kcal
           </p>
           <div className="grid grid-cols-3 gap-2 text-center">
             <div className="bg-chart-1/10 rounded-md p-2">

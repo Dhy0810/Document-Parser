@@ -22,7 +22,7 @@ const STEP_TITLES: Record<Step, string> = {
   1: "성별 선택",
   2: "인바디 지표",
   3: "목표 설정",
-  4: "로드맵 결과",
+  4: "로드맵 제시",
 };
 
 interface FormState {
@@ -187,7 +187,7 @@ export default function Home() {
               <span className={step >= 1 ? "text-primary font-medium" : ""}>1. 성별</span>
               <span className={step >= 2 ? "text-primary font-medium" : ""}>2. 인바디</span>
               <span className={step >= 3 ? "text-primary font-medium" : ""}>3. 목표</span>
-              <span className={step >= 4 ? "text-primary font-medium" : ""}>4. 결과</span>
+              <span className={step >= 4 ? "text-primary font-medium" : ""}>4. 로드맵</span>
             </div>
           </div>
         </div>
