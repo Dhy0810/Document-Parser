@@ -140,12 +140,12 @@ function getBeginnerRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine {
     dayName: "Day A",
     dayNameKo: "A일차",
     exercises: [
-      { name: "Squat", nameKo: "스쿼트", sets: "3", reps: "5-8", rest: "2-3분", notes: "또는 레그프레스" },
-      { name: "Bench Press", nameKo: "벤치프레스", sets: "3", reps: "6-10", rest: "2-3분", notes: "또는 덤벨프레스" },
-      { name: "Lat Pulldown", nameKo: "랫풀다운", sets: "3", reps: "8-12", rest: "90초-2분", notes: "또는 풀업 어시스트" },
-      { name: "Romanian Deadlift", nameKo: "루마니안 데드리프트", sets: "3", reps: "6-10", rest: "2-3분", notes: "" },
-      { name: "Dumbbell Shoulder Press", nameKo: "덤벨 숄더프레스", sets: "2-3", reps: "8-12", rest: "90초", notes: "" },
-      { name: "Plank", nameKo: "플랭크", sets: "3", reps: "30-60초", rest: "60초", notes: "" },
+      { name: "Squat", nameKo: "스쿼트", sets: "3", reps: "5-8", rest: "2-3분", notes: "", machineAlternative: "Leg Press", machineAlternativeKo: "레그프레스" },
+      { name: "Bench Press", nameKo: "벤치프레스", sets: "3", reps: "6-10", rest: "2-3분", notes: "", machineAlternative: "Chest Press Machine", machineAlternativeKo: "체스트프레스 머신" },
+      { name: "Lat Pulldown", nameKo: "랫풀다운", sets: "3", reps: "8-12", rest: "90초-2분", notes: "", machineAlternative: "Assisted Pull-up Machine", machineAlternativeKo: "어시스트 풀업 머신" },
+      { name: "Romanian Deadlift", nameKo: "루마니안 데드리프트", sets: "3", reps: "6-10", rest: "2-3분", notes: "", machineAlternative: "Lying Leg Curl", machineAlternativeKo: "라잉 레그컬 머신" },
+      { name: "Dumbbell Shoulder Press", nameKo: "덤벨 숄더프레스", sets: "2-3", reps: "8-12", rest: "90초", notes: "", machineAlternative: "Shoulder Press Machine", machineAlternativeKo: "숄더프레스 머신" },
+      { name: "Plank", nameKo: "플랭크", sets: "3", reps: "30-60초", rest: "60초", notes: "", machineAlternative: "Ab Crunch Machine", machineAlternativeKo: "복근 머신" },
     ],
   };
 
@@ -153,12 +153,12 @@ function getBeginnerRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine {
     dayName: "Day B",
     dayNameKo: "B일차",
     exercises: [
-      { name: "Deadlift", nameKo: "데드리프트", sets: "3", reps: "3-5", rest: "2-3분", notes: "또는 힙힌지 변형" },
-      { name: "Incline Dumbbell Press", nameKo: "인클라인 덤벨프레스", sets: "3", reps: "8-12", rest: "90초-2분", notes: "" },
-      { name: "Seated Row", nameKo: "시티드 로우", sets: "3", reps: "8-12", rest: "90초", notes: "케이블/머신" },
-      { name: "Bulgarian Split Squat", nameKo: "불가리안 스플릿 스쿼트", sets: "3", reps: "8-12(각)", rest: "90초", notes: "" },
-      { name: "Lateral Raise", nameKo: "레터럴 레이즈", sets: "3", reps: "12-20", rest: "60-90초", notes: "" },
-      { name: "Dead Bug", nameKo: "데드버그", sets: "3", reps: "10-12", rest: "60초", notes: "" },
+      { name: "Deadlift", nameKo: "데드리프트", sets: "3", reps: "3-5", rest: "2-3분", notes: "", machineAlternative: "Back Extension Machine", machineAlternativeKo: "백익스텐션 머신" },
+      { name: "Incline Dumbbell Press", nameKo: "인클라인 덤벨프레스", sets: "3", reps: "8-12", rest: "90초-2분", notes: "", machineAlternative: "Incline Chest Press Machine", machineAlternativeKo: "인클라인 체스트프레스 머신" },
+      { name: "Seated Row", nameKo: "시티드 로우", sets: "3", reps: "8-12", rest: "90초", notes: "", machineAlternative: "Seated Row Machine", machineAlternativeKo: "시티드로우 머신" },
+      { name: "Bulgarian Split Squat", nameKo: "불가리안 스플릿 스쿼트", sets: "3", reps: "8-12(각)", rest: "90초", notes: "", machineAlternative: "Leg Press (Single Leg)", machineAlternativeKo: "레그프레스 (한 다리)" },
+      { name: "Lateral Raise", nameKo: "레터럴 레이즈", sets: "3", reps: "12-20", rest: "60-90초", notes: "", machineAlternative: "Lateral Raise Machine", machineAlternativeKo: "레터럴 레이즈 머신" },
+      { name: "Dead Bug", nameKo: "데드버그", sets: "3", reps: "10-12", rest: "60초", notes: "", machineAlternative: "Ab Crunch Machine", machineAlternativeKo: "복근 머신" },
     ],
   };
 
@@ -176,13 +176,13 @@ function getIntermediateRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine 
     dayName: "Upper 1",
     dayNameKo: "상체 1",
     exercises: [
-      { name: "Bench Press", nameKo: "벤치프레스", sets: "4", reps: "5-8", rest: "2-3분", notes: "" },
-      { name: "Barbell Row", nameKo: "바벨로우", sets: "4", reps: "6-10", rest: "2분", notes: "또는 체스트 서포티드 로우" },
-      { name: "Incline Dumbbell Press", nameKo: "인클라인 덤벨프레스", sets: "3", reps: "8-12", rest: "90초", notes: "" },
-      { name: "Lat Pulldown", nameKo: "랫풀다운", sets: "3", reps: "8-12", rest: "90초", notes: "" },
-      { name: "Lateral Raise", nameKo: "레터럴 레이즈", sets: "3", reps: "12-20", rest: "60초", notes: "" },
-      { name: "Tricep Pushdown", nameKo: "트라이셉스 푸쉬다운", sets: "3", reps: "10-15", rest: "60초", notes: "" },
-      { name: "Dumbbell Curl", nameKo: "덤벨 컬", sets: "3", reps: "10-15", rest: "60초", notes: "" },
+      { name: "Bench Press", nameKo: "벤치프레스", sets: "4", reps: "5-8", rest: "2-3분", notes: "", machineAlternative: "Chest Press Machine", machineAlternativeKo: "체스트프레스 머신" },
+      { name: "Barbell Row", nameKo: "바벨로우", sets: "4", reps: "6-10", rest: "2분", notes: "", machineAlternative: "Seated Row Machine", machineAlternativeKo: "시티드로우 머신" },
+      { name: "Incline Dumbbell Press", nameKo: "인클라인 덤벨프레스", sets: "3", reps: "8-12", rest: "90초", notes: "", machineAlternative: "Incline Chest Press Machine", machineAlternativeKo: "인클라인 체스트프레스 머신" },
+      { name: "Lat Pulldown", nameKo: "랫풀다운", sets: "3", reps: "8-12", rest: "90초", notes: "", machineAlternative: "Assisted Pull-up Machine", machineAlternativeKo: "어시스트 풀업 머신" },
+      { name: "Lateral Raise", nameKo: "레터럴 레이즈", sets: "3", reps: "12-20", rest: "60초", notes: "", machineAlternative: "Lateral Raise Machine", machineAlternativeKo: "레터럴 레이즈 머신" },
+      { name: "Tricep Pushdown", nameKo: "트라이셉스 푸쉬다운", sets: "3", reps: "10-15", rest: "60초", notes: "", machineAlternative: "Tricep Extension Machine", machineAlternativeKo: "트라이셉스 머신" },
+      { name: "Dumbbell Curl", nameKo: "덤벨 컬", sets: "3", reps: "10-15", rest: "60초", notes: "", machineAlternative: "Bicep Curl Machine", machineAlternativeKo: "바이셉 컬 머신" },
     ],
   };
 
@@ -190,12 +190,12 @@ function getIntermediateRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine 
     dayName: "Lower 1",
     dayNameKo: "하체 1",
     exercises: [
-      { name: "Squat", nameKo: "스쿼트", sets: "4", reps: "5-8", rest: "2-3분", notes: "" },
-      { name: "Romanian Deadlift", nameKo: "루마니안 데드리프트", sets: "4", reps: "6-10", rest: "2분", notes: "" },
-      { name: "Leg Press", nameKo: "레그프레스", sets: "3", reps: "10-15", rest: "90초", notes: "" },
-      { name: "Leg Curl", nameKo: "레그컬", sets: "3", reps: "10-15", rest: "60초", notes: "" },
-      { name: "Calf Raise", nameKo: "카프레이즈", sets: "4", reps: "12-20", rest: "60초", notes: "" },
-      { name: "Hanging Leg Raise", nameKo: "행잉 레그레이즈", sets: "3", reps: "10-15", rest: "60초", notes: "또는 플랭크" },
+      { name: "Squat", nameKo: "스쿼트", sets: "4", reps: "5-8", rest: "2-3분", notes: "", machineAlternative: "Hack Squat Machine", machineAlternativeKo: "해크스쿼트 머신" },
+      { name: "Romanian Deadlift", nameKo: "루마니안 데드리프트", sets: "4", reps: "6-10", rest: "2분", notes: "", machineAlternative: "Lying Leg Curl", machineAlternativeKo: "라잉 레그컬 머신" },
+      { name: "Leg Press", nameKo: "레그프레스", sets: "3", reps: "10-15", rest: "90초", notes: "", machineAlternative: "Hack Squat Machine", machineAlternativeKo: "해크스쿼트 머신" },
+      { name: "Leg Curl", nameKo: "레그컬", sets: "3", reps: "10-15", rest: "60초", notes: "", machineAlternative: "Seated Leg Curl", machineAlternativeKo: "시티드 레그컬 머신" },
+      { name: "Calf Raise", nameKo: "카프레이즈", sets: "4", reps: "12-20", rest: "60초", notes: "", machineAlternative: "Calf Raise Machine", machineAlternativeKo: "카프레이즈 머신" },
+      { name: "Hanging Leg Raise", nameKo: "행잉 레그레이즈", sets: "3", reps: "10-15", rest: "60초", notes: "", machineAlternative: "Ab Crunch Machine", machineAlternativeKo: "복근 머신" },
     ],
   };
 
@@ -203,13 +203,13 @@ function getIntermediateRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine 
     dayName: "Upper 2",
     dayNameKo: "상체 2",
     exercises: [
-      { name: "Overhead Press", nameKo: "오버헤드 프레스", sets: "4", reps: "6-10", rest: "2분", notes: "" },
-      { name: "Pull-up", nameKo: "풀업", sets: "4", reps: "6-10", rest: "2분", notes: "어시스트 가능" },
-      { name: "Dumbbell Bench Press", nameKo: "덤벨 벤치프레스", sets: "3", reps: "8-12", rest: "90초", notes: "" },
-      { name: "Cable Row", nameKo: "케이블 로우", sets: "3", reps: "10-12", rest: "90초", notes: "" },
-      { name: "Face Pull", nameKo: "페이스풀", sets: "3", reps: "15-20", rest: "60초", notes: "" },
-      { name: "Hammer Curl", nameKo: "해머컬", sets: "3", reps: "10-15", rest: "60초", notes: "" },
-      { name: "Overhead Tricep Extension", nameKo: "오버헤드 트라이셉스", sets: "3", reps: "10-15", rest: "60초", notes: "" },
+      { name: "Overhead Press", nameKo: "오버헤드 프레스", sets: "4", reps: "6-10", rest: "2분", notes: "", machineAlternative: "Shoulder Press Machine", machineAlternativeKo: "숄더프레스 머신" },
+      { name: "Pull-up", nameKo: "풀업", sets: "4", reps: "6-10", rest: "2분", notes: "", machineAlternative: "Assisted Pull-up Machine", machineAlternativeKo: "어시스트 풀업 머신" },
+      { name: "Dumbbell Bench Press", nameKo: "덤벨 벤치프레스", sets: "3", reps: "8-12", rest: "90초", notes: "", machineAlternative: "Chest Press Machine", machineAlternativeKo: "체스트프레스 머신" },
+      { name: "Cable Row", nameKo: "케이블 로우", sets: "3", reps: "10-12", rest: "90초", notes: "", machineAlternative: "Seated Row Machine", machineAlternativeKo: "시티드로우 머신" },
+      { name: "Face Pull", nameKo: "페이스풀", sets: "3", reps: "15-20", rest: "60초", notes: "", machineAlternative: "Rear Delt Machine", machineAlternativeKo: "리어델트 머신" },
+      { name: "Hammer Curl", nameKo: "해머컬", sets: "3", reps: "10-15", rest: "60초", notes: "", machineAlternative: "Bicep Curl Machine", machineAlternativeKo: "바이셉 컬 머신" },
+      { name: "Overhead Tricep Extension", nameKo: "오버헤드 트라이셉스", sets: "3", reps: "10-15", rest: "60초", notes: "", machineAlternative: "Tricep Extension Machine", machineAlternativeKo: "트라이셉스 머신" },
     ],
   };
 
@@ -217,12 +217,12 @@ function getIntermediateRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine 
     dayName: "Lower 2",
     dayNameKo: "하체 2",
     exercises: [
-      { name: "Deadlift", nameKo: "데드리프트", sets: "4", reps: "3-5", rest: "3분", notes: "" },
-      { name: "Walking Lunge", nameKo: "워킹 런지", sets: "3", reps: "10-12(각)", rest: "90초", notes: "" },
-      { name: "Hip Thrust", nameKo: "힙쓰러스트", sets: "3", reps: "10-15", rest: "90초", notes: "" },
-      { name: "Leg Extension", nameKo: "레그익스텐션", sets: "3", reps: "12-15", rest: "60초", notes: "" },
-      { name: "Seated Calf Raise", nameKo: "시티드 카프레이즈", sets: "4", reps: "15-20", rest: "60초", notes: "" },
-      { name: "Cable Crunch", nameKo: "케이블 크런치", sets: "3", reps: "12-15", rest: "60초", notes: "" },
+      { name: "Deadlift", nameKo: "데드리프트", sets: "4", reps: "3-5", rest: "3분", notes: "", machineAlternative: "Back Extension Machine", machineAlternativeKo: "백익스텐션 머신" },
+      { name: "Walking Lunge", nameKo: "워킹 런지", sets: "3", reps: "10-12(각)", rest: "90초", notes: "", machineAlternative: "Leg Press (Single Leg)", machineAlternativeKo: "레그프레스 (한 다리)" },
+      { name: "Hip Thrust", nameKo: "힙쓰러스트", sets: "3", reps: "10-15", rest: "90초", notes: "", machineAlternative: "Glute Drive Machine", machineAlternativeKo: "힙쓰러스트 머신" },
+      { name: "Leg Extension", nameKo: "레그익스텐션", sets: "3", reps: "12-15", rest: "60초", notes: "", machineAlternative: "Leg Extension Machine", machineAlternativeKo: "레그익스텐션 머신" },
+      { name: "Seated Calf Raise", nameKo: "시티드 카프레이즈", sets: "4", reps: "15-20", rest: "60초", notes: "", machineAlternative: "Calf Raise Machine", machineAlternativeKo: "카프레이즈 머신" },
+      { name: "Cable Crunch", nameKo: "케이블 크런치", sets: "3", reps: "12-15", rest: "60초", notes: "", machineAlternative: "Ab Crunch Machine", machineAlternativeKo: "복근 머신" },
     ],
   };
 
@@ -240,12 +240,12 @@ function getAdvancedRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine {
     dayName: "Push",
     dayNameKo: "푸쉬",
     exercises: [
-      { name: "Bench Press", nameKo: "벤치프레스", sets: "4", reps: "4-6", rest: "3분", notes: "" },
-      { name: "Incline Dumbbell Press", nameKo: "인클라인 덤벨프레스", sets: "4", reps: "8-10", rest: "2분", notes: "" },
-      { name: "Overhead Press", nameKo: "오버헤드 프레스", sets: "4", reps: "6-8", rest: "2분", notes: "" },
-      { name: "Dips", nameKo: "딥스", sets: "3", reps: "8-12", rest: "90초", notes: "" },
-      { name: "Lateral Raise", nameKo: "레터럴 레이즈", sets: "4", reps: "12-15", rest: "60초", notes: "드롭셋 추천" },
-      { name: "Tricep Pushdown", nameKo: "트라이셉스 푸쉬다운", sets: "3", reps: "12-15", rest: "60초", notes: "" },
+      { name: "Bench Press", nameKo: "벤치프레스", sets: "4", reps: "4-6", rest: "3분", notes: "", machineAlternative: "Chest Press Machine", machineAlternativeKo: "체스트프레스 머신" },
+      { name: "Incline Dumbbell Press", nameKo: "인클라인 덤벨프레스", sets: "4", reps: "8-10", rest: "2분", notes: "", machineAlternative: "Incline Chest Press Machine", machineAlternativeKo: "인클라인 체스트프레스 머신" },
+      { name: "Overhead Press", nameKo: "오버헤드 프레스", sets: "4", reps: "6-8", rest: "2분", notes: "", machineAlternative: "Shoulder Press Machine", machineAlternativeKo: "숄더프레스 머신" },
+      { name: "Dips", nameKo: "딥스", sets: "3", reps: "8-12", rest: "90초", notes: "", machineAlternative: "Dip Machine", machineAlternativeKo: "딥 머신" },
+      { name: "Lateral Raise", nameKo: "레터럴 레이즈", sets: "4", reps: "12-15", rest: "60초", notes: "드롭셋 추천", machineAlternative: "Lateral Raise Machine", machineAlternativeKo: "레터럴 레이즈 머신" },
+      { name: "Tricep Pushdown", nameKo: "트라이셉스 푸쉬다운", sets: "3", reps: "12-15", rest: "60초", notes: "", machineAlternative: "Tricep Extension Machine", machineAlternativeKo: "트라이셉스 머신" },
     ],
   };
 
@@ -253,12 +253,12 @@ function getAdvancedRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine {
     dayName: "Pull",
     dayNameKo: "풀",
     exercises: [
-      { name: "Deadlift", nameKo: "데드리프트", sets: "4", reps: "3-5", rest: "3분", notes: "" },
-      { name: "Pull-up", nameKo: "풀업", sets: "4", reps: "6-10", rest: "2분", notes: "" },
-      { name: "Barbell Row", nameKo: "바벨로우", sets: "4", reps: "6-8", rest: "2분", notes: "" },
-      { name: "Lat Pulldown", nameKo: "랫풀다운", sets: "3", reps: "10-12", rest: "90초", notes: "" },
-      { name: "Face Pull", nameKo: "페이스풀", sets: "3", reps: "15-20", rest: "60초", notes: "" },
-      { name: "Barbell Curl", nameKo: "바벨 컬", sets: "3", reps: "10-12", rest: "60초", notes: "" },
+      { name: "Deadlift", nameKo: "데드리프트", sets: "4", reps: "3-5", rest: "3분", notes: "", machineAlternative: "Back Extension Machine", machineAlternativeKo: "백익스텐션 머신" },
+      { name: "Pull-up", nameKo: "풀업", sets: "4", reps: "6-10", rest: "2분", notes: "", machineAlternative: "Assisted Pull-up Machine", machineAlternativeKo: "어시스트 풀업 머신" },
+      { name: "Barbell Row", nameKo: "바벨로우", sets: "4", reps: "6-8", rest: "2분", notes: "", machineAlternative: "Seated Row Machine", machineAlternativeKo: "시티드로우 머신" },
+      { name: "Lat Pulldown", nameKo: "랫풀다운", sets: "3", reps: "10-12", rest: "90초", notes: "", machineAlternative: "Assisted Pull-up Machine", machineAlternativeKo: "어시스트 풀업 머신" },
+      { name: "Face Pull", nameKo: "페이스풀", sets: "3", reps: "15-20", rest: "60초", notes: "", machineAlternative: "Rear Delt Machine", machineAlternativeKo: "리어델트 머신" },
+      { name: "Barbell Curl", nameKo: "바벨 컬", sets: "3", reps: "10-12", rest: "60초", notes: "", machineAlternative: "Bicep Curl Machine", machineAlternativeKo: "바이셉 컬 머신" },
     ],
   };
 
@@ -266,12 +266,12 @@ function getAdvancedRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine {
     dayName: "Legs",
     dayNameKo: "레그",
     exercises: [
-      { name: "Squat", nameKo: "스쿼트", sets: "4", reps: "4-6", rest: "3분", notes: "" },
-      { name: "Hip Thrust", nameKo: "힙쓰러스트", sets: "4", reps: "8-10", rest: "2분", notes: "" },
-      { name: "Leg Press", nameKo: "레그프레스", sets: "4", reps: "10-12", rest: "90초", notes: "" },
-      { name: "Leg Curl", nameKo: "레그컬", sets: "3", reps: "10-12", rest: "60초", notes: "" },
-      { name: "Leg Extension", nameKo: "레그익스텐션", sets: "3", reps: "12-15", rest: "60초", notes: "" },
-      { name: "Calf Raise", nameKo: "카프레이즈", sets: "4", reps: "15-20", rest: "60초", notes: "" },
+      { name: "Squat", nameKo: "스쿼트", sets: "4", reps: "4-6", rest: "3분", notes: "", machineAlternative: "Hack Squat Machine", machineAlternativeKo: "해크스쿼트 머신" },
+      { name: "Hip Thrust", nameKo: "힙쓰러스트", sets: "4", reps: "8-10", rest: "2분", notes: "", machineAlternative: "Glute Drive Machine", machineAlternativeKo: "힙쓰러스트 머신" },
+      { name: "Leg Press", nameKo: "레그프레스", sets: "4", reps: "10-12", rest: "90초", notes: "", machineAlternative: "Hack Squat Machine", machineAlternativeKo: "해크스쿼트 머신" },
+      { name: "Leg Curl", nameKo: "레그컬", sets: "3", reps: "10-12", rest: "60초", notes: "", machineAlternative: "Seated Leg Curl", machineAlternativeKo: "시티드 레그컬 머신" },
+      { name: "Leg Extension", nameKo: "레그익스텐션", sets: "3", reps: "12-15", rest: "60초", notes: "", machineAlternative: "Leg Extension Machine", machineAlternativeKo: "레그익스텐션 머신" },
+      { name: "Calf Raise", nameKo: "카프레이즈", sets: "4", reps: "15-20", rest: "60초", notes: "", machineAlternative: "Calf Raise Machine", machineAlternativeKo: "카프레이즈 머신" },
     ],
   };
 
@@ -287,32 +287,32 @@ function getAdvancedRoutine(priorityMuscles: MuscleGroup[]): WorkoutRoutine {
 function getSupplementaryExercises(priorityMuscles: MuscleGroup[]): Exercise[] {
   const supplementaryMap: Record<MuscleGroup, Exercise[]> = {
     chest: [
-      { name: "Cable Fly", nameKo: "케이블 플라이", sets: "3", reps: "12-15", rest: "60초", notes: "" },
-      { name: "Incline Machine Press", nameKo: "인클라인 머신프레스", sets: "3", reps: "10-12", rest: "60초", notes: "" },
+      { name: "Cable Fly", nameKo: "케이블 플라이", sets: "3", reps: "12-15", rest: "60초", notes: "", machineAlternative: "Pec Deck Machine", machineAlternativeKo: "펙덱 머신" },
+      { name: "Incline Machine Press", nameKo: "인클라인 머신프레스", sets: "3", reps: "10-12", rest: "60초", notes: "", machineAlternative: "Incline Chest Press Machine", machineAlternativeKo: "인클라인 체스트프레스 머신" },
     ],
     back: [
-      { name: "One-arm Dumbbell Row", nameKo: "원암 덤벨로우", sets: "3", reps: "10-12(각)", rest: "60초", notes: "" },
-      { name: "Straight-arm Pulldown", nameKo: "스트레이트암 풀다운", sets: "3", reps: "12-15", rest: "60초", notes: "" },
+      { name: "One-arm Dumbbell Row", nameKo: "원암 덤벨로우", sets: "3", reps: "10-12(각)", rest: "60초", notes: "", machineAlternative: "Seated Row Machine", machineAlternativeKo: "시티드로우 머신" },
+      { name: "Straight-arm Pulldown", nameKo: "스트레이트암 풀다운", sets: "3", reps: "12-15", rest: "60초", notes: "", machineAlternative: "Lat Pulldown Machine", machineAlternativeKo: "랫풀다운 머신" },
     ],
     shoulders: [
-      { name: "Rear Delt Fly", nameKo: "리어델트 플라이", sets: "3", reps: "15-20", rest: "60초", notes: "" },
-      { name: "Upright Row", nameKo: "업라이트로우", sets: "3", reps: "12-15", rest: "60초", notes: "가볍게" },
+      { name: "Rear Delt Fly", nameKo: "리어델트 플라이", sets: "3", reps: "15-20", rest: "60초", notes: "", machineAlternative: "Rear Delt Machine", machineAlternativeKo: "리어델트 머신" },
+      { name: "Upright Row", nameKo: "업라이트로우", sets: "3", reps: "12-15", rest: "60초", notes: "가볍게", machineAlternative: "Lateral Raise Machine", machineAlternativeKo: "레터럴 레이즈 머신" },
     ],
     legs: [
-      { name: "Hack Squat", nameKo: "해크스쿼트", sets: "3", reps: "10-12", rest: "90초", notes: "" },
-      { name: "Leg Extension", nameKo: "레그익스텐션", sets: "3", reps: "12-15", rest: "60초", notes: "" },
+      { name: "Hack Squat", nameKo: "해크스쿼트", sets: "3", reps: "10-12", rest: "90초", notes: "", machineAlternative: "Leg Press Machine", machineAlternativeKo: "레그프레스 머신" },
+      { name: "Leg Extension", nameKo: "레그익스텐션", sets: "3", reps: "12-15", rest: "60초", notes: "", machineAlternative: "Leg Extension Machine", machineAlternativeKo: "레그익스텐션 머신" },
     ],
     glutes: [
-      { name: "Hip Thrust", nameKo: "힙쓰러스트", sets: "4", reps: "10-12", rest: "90초", notes: "" },
-      { name: "Cable Kickback", nameKo: "케이블 킥백", sets: "3", reps: "12-15(각)", rest: "60초", notes: "" },
+      { name: "Hip Thrust", nameKo: "힙쓰러스트", sets: "4", reps: "10-12", rest: "90초", notes: "", machineAlternative: "Glute Drive Machine", machineAlternativeKo: "힙쓰러스트 머신" },
+      { name: "Cable Kickback", nameKo: "케이블 킥백", sets: "3", reps: "12-15(각)", rest: "60초", notes: "", machineAlternative: "Glute Kickback Machine", machineAlternativeKo: "글루트 킥백 머신" },
     ],
     arms: [
-      { name: "Hammer Curl", nameKo: "해머컬", sets: "3", reps: "10-12", rest: "60초", notes: "" },
-      { name: "Skull Crusher", nameKo: "스컬크러셔", sets: "3", reps: "10-12", rest: "60초", notes: "" },
+      { name: "Hammer Curl", nameKo: "해머컬", sets: "3", reps: "10-12", rest: "60초", notes: "", machineAlternative: "Bicep Curl Machine", machineAlternativeKo: "바이셉 컬 머신" },
+      { name: "Skull Crusher", nameKo: "스컬크러셔", sets: "3", reps: "10-12", rest: "60초", notes: "", machineAlternative: "Tricep Extension Machine", machineAlternativeKo: "트라이셉스 머신" },
     ],
     core: [
-      { name: "Hanging Leg Raise", nameKo: "행잉 레그레이즈", sets: "3", reps: "10-15", rest: "60초", notes: "" },
-      { name: "Pallof Press", nameKo: "팔로프프레스", sets: "3", reps: "12-15(각)", rest: "60초", notes: "" },
+      { name: "Hanging Leg Raise", nameKo: "행잉 레그레이즈", sets: "3", reps: "10-15", rest: "60초", notes: "", machineAlternative: "Ab Crunch Machine", machineAlternativeKo: "복근 머신" },
+      { name: "Pallof Press", nameKo: "팔로프프레스", sets: "3", reps: "12-15(각)", rest: "60초", notes: "", machineAlternative: "Rotary Torso Machine", machineAlternativeKo: "로터리 토르소 머신" },
     ],
   };
 

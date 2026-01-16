@@ -80,6 +80,8 @@ export interface Exercise {
   reps: string;
   rest: string;
   notes: string;
+  machineAlternative?: string;
+  machineAlternativeKo?: string;
 }
 
 export interface WorkoutDay {

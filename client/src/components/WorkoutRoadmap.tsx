@@ -99,7 +99,7 @@ function ExerciseCard({ exercise, index, testIdPrefix }: { exercise: Exercise; i
         <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground flex-wrap" data-testid={testIdPrefix ? `${testIdPrefix}-exercise-details-${index}` : undefined}>
           <span className="flex items-center gap-1">
             <Dumbbell className="h-3 w-3" />
-            {exercise.sets}세트 (반복 횟수) x {exercise.reps}회
+            {exercise.sets}세트 x {exercise.reps}회
           </span>
           <span className="flex items-center gap-1">
             <Clock className="h-3 w-3" />
@@ -110,6 +110,11 @@ function ExerciseCard({ exercise, index, testIdPrefix }: { exercise: Exercise; i
           <p className="mt-1 text-xs text-muted-foreground flex items-center gap-1">
             <Info className="h-3 w-3" />
             {exercise.notes}
+          </p>
+        )}
+        {exercise.machineAlternativeKo && (
+          <p className="mt-1 text-xs text-blue-600 dark:text-blue-400" data-testid={testIdPrefix ? `${testIdPrefix}-exercise-machine-${index}` : undefined}>
+            머신 대안: {exercise.machineAlternativeKo}
           </p>
         )}
       </div>
