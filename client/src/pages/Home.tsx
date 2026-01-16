@@ -199,10 +199,10 @@ export default function Home() {
             <CardHeader className="text-center">
               <CardTitle className="text-xl flex items-center justify-center gap-2">
                 <Activity className="h-6 w-6" />
-                성별을 선택해주세요
+                건강한 멸치 탈출 프로젝트
               </CardTitle>
               <CardDescription>
-                성별에 따라 권장 체지방률과 칼로리 계산이 달라집니다
+                성별을 선택해주세요. 성별에 따라 권장 체지방률과 칼로리 계산이 달라집니다.
               </CardDescription>
             </CardHeader>
             <CardContent className="pb-8">
