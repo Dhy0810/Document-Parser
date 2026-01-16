@@ -50,7 +50,7 @@ export function SummaryCards({ result }: SummaryCardsProps) {
 
       <Card data-testid="card-nutrition">
         <CardHeader className="flex flex-row items-center justify-between gap-2 space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">칼로리 / 매크로</CardTitle>
+          <CardTitle className="text-sm font-medium">칼로리 / 매크로 (영양소 비율)</CardTitle>
           <Utensils className="h-4 w-4 text-muted-foreground" />
         </CardHeader>
         <CardContent>
@@ -83,7 +83,7 @@ export function SummaryCards({ result }: SummaryCardsProps) {
         <CardContent>
           <div className="text-2xl font-bold" data-testid="text-weekly-frequency">주 {workoutSummary.weeklyFrequency}회</div>
           <div className="mt-2 space-y-1 text-sm text-muted-foreground">
-            <p data-testid="text-split-type">분할: {workoutSummary.splitTypeKo}</p>
+            <p data-testid="text-split-type">분할 (운동 부위 나누기): {workoutSummary.splitTypeKo}</p>
           </div>
         </CardContent>
       </Card>

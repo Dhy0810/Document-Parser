@@ -86,6 +86,7 @@ function ExerciseCard({ exercise, index, testIdPrefix }: { exercise: Exercise; i
           src={exerciseImage} 
           alt={`${exercise.nameKo} 운동 자세`}
           className="w-full h-full object-cover"
+          data-testid={testIdPrefix ? `${testIdPrefix}-exercise-image-${index}` : undefined}
         />
       </div>
       <div className="flex-1 min-w-0">
