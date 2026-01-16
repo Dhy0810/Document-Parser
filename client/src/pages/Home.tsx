@@ -10,14 +10,17 @@ import { SummaryCards } from "@/components/SummaryCards";
 import { WeightProjectionChart, MacroDonutChart } from "@/components/Charts";
 import { WorkoutRoadmap } from "@/components/WorkoutRoadmap";
 import { MealPlanSection } from "@/components/MealPlanSection";
+import { WorkoutManagement } from "@/components/WorkoutManagement";
+import { DietManagement } from "@/components/DietManagement";
+import { WeightManagement } from "@/components/WeightManagement";
 import { generateRoadmap } from "@/lib/calculations";
 import type { Gender, BodyMetrics, GoalSettings, RoadmapResult } from "@shared/schema";
-import { Activity, Dumbbell, Target, Sparkles, RotateCcw, AlertTriangle, Info, ChevronLeft, ChevronRight } from "lucide-react";
+import { Activity, Dumbbell, Target, Sparkles, RotateCcw, AlertTriangle, Info, ChevronLeft, ChevronRight, Utensils, Scale, TrendingUp, Calendar } from "lucide-react";
 import coverImage from "@assets/image_1768537211182.png";
 
 const STORAGE_KEY = "lean-body-roadmap-input";
 
-type Step = 0 | 1 | 2 | 3 | 4 | 5;
+type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 const STEP_TITLES: Record<Exclude<Step, 0>, string> = {
   1: "성별 선택",
@@ -25,6 +28,9 @@ const STEP_TITLES: Record<Exclude<Step, 0>, string> = {
   3: "목표 설정",
   4: "로드맵 제시",
   5: "여정 시작",
+  6: "운동 관리",
+  7: "식단 관리",
+  8: "체중 관리",
 };
 
 interface FormState {
@@ -417,33 +423,59 @@ export default function Home() {
                 </div>
                 <CardTitle className="text-2xl">여정 시작</CardTitle>
                 <CardDescription className="text-base">
-                  축하합니다! 건강한 멸치 탈출 프로젝트를 시작합니다.
+                  관리하고 싶은 항목을 선택하세요
                 </CardDescription>
               </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="bg-muted/50 rounded-lg p-6 space-y-4">
-                  <h3 className="font-semibold text-lg flex items-center gap-2">
-                    <Target className="h-5 w-5 text-primary" />
-                    오늘부터 시작하세요
-                  </h3>
-                  <ul className="space-y-3 text-sm text-muted-foreground">
-                    <li className="flex gap-2">
-                      <span className="text-primary font-bold">1.</span>
-                      로드맵에 따라 오늘의 운동을 시작하세요
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-primary font-bold">2.</span>
-                      식단 템플릿을 참고해 영양 섭취를 관리하세요
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-primary font-bold">3.</span>
-                      매주 체중을 기록하며 진행 상황을 확인하세요
-                    </li>
-                    <li className="flex gap-2">
-                      <span className="text-primary font-bold">4.</span>
-                      꾸준함이 가장 중요합니다. 화이팅!
-                    </li>
-                  </ul>
+              <CardContent className="space-y-4">
+                <div 
+                  className="border rounded-lg p-4 cursor-pointer hover-elevate transition-all"
+                  onClick={() => setStep(6)}
+                  data-testid="card-workout-management"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="h-12 w-12 rounded-full bg-blue-500/10 flex items-center justify-center">
+                      <Dumbbell className="h-6 w-6 text-blue-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold">운동 관리</h3>
+                      <p className="text-sm text-muted-foreground">주차별 운동 진행 상황 및 강도 조절</p>
+                    </div>
+                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                </div>
+
+                <div 
+                  className="border rounded-lg p-4 cursor-pointer hover-elevate transition-all"
+                  onClick={() => setStep(7)}
+                  data-testid="card-diet-management"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="h-12 w-12 rounded-full bg-green-500/10 flex items-center justify-center">
+                      <Utensils className="h-6 w-6 text-green-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold">식단 관리</h3>
+                      <p className="text-sm text-muted-foreground">주차별 칼로리 및 영양소 섭취 추적</p>
+                    </div>
+                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                </div>
+
+                <div 
+                  className="border rounded-lg p-4 cursor-pointer hover-elevate transition-all"
+                  onClick={() => setStep(8)}
+                  data-testid="card-weight-management"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="h-12 w-12 rounded-full bg-purple-500/10 flex items-center justify-center">
+                      <Scale className="h-6 w-6 text-purple-500" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold">체중 관리</h3>
+                      <p className="text-sm text-muted-foreground">주차별 체중 기록 및 예측 비교</p>
+                    </div>
+                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                  </div>
                 </div>
 
                 <div className="flex gap-3 pt-4">
@@ -469,6 +501,30 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
+        )}
+
+        {step === 6 && result && (
+          <WorkoutManagement 
+            result={result} 
+            onBack={() => setStep(5)} 
+          />
+        )}
+
+        {step === 7 && result && (
+          <DietManagement 
+            result={result} 
+            onBack={() => setStep(5)} 
+          />
+        )}
+
+        {step === 8 && result && (
+          <WeightManagement 
+            result={result}
+            currentWeight={bodyMetrics.weight ?? 0}
+            targetWeight={goalSettings.targetWeight ?? 0}
+            period={goalSettings.period ?? 8}
+            onBack={() => setStep(5)} 
+          />
         )}
       </main>
     </div>
