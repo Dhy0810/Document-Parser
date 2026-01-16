@@ -199,10 +199,10 @@ export default function Home() {
             <CardHeader className="text-center">
               <CardTitle className="text-xl flex items-center justify-center gap-2">
                 <Activity className="h-6 w-6" />
-                건강한 멸치 탈출 프로젝트
+                성별을 선택해주세요
               </CardTitle>
               <CardDescription>
-                성별을 선택해주세요. 성별에 따라 권장 체지방률과 칼로리 계산이 달라집니다.
+                성별에 따라 권장 체지방률과 칼로리 계산이 달라집니다
               </CardDescription>
             </CardHeader>
             <CardContent className="pb-8">
@@ -216,10 +216,10 @@ export default function Home() {
             <CardHeader>
               <CardTitle className="text-xl flex items-center gap-2">
                 <Activity className="h-6 w-6" />
-                건강한 멸치 탈출 프로젝트
+                인바디 지표 입력
               </CardTitle>
               <CardDescription>
-                현재 신체 상태를 입력해주세요 (인바디 지표)
+                현재 신체 상태를 입력해주세요
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -257,7 +257,7 @@ export default function Home() {
             <CardHeader>
               <CardTitle className="text-xl flex items-center gap-2">
                 <Target className="h-6 w-6" />
-                건강한 멸치 탈출 프로젝트
+                목표 설정
               </CardTitle>
               <CardDescription>
                 목표 체중과 기간을 설정해주세요
