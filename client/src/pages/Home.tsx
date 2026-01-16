@@ -216,10 +216,10 @@ export default function Home() {
             <CardHeader>
               <CardTitle className="text-xl flex items-center gap-2">
                 <Activity className="h-6 w-6" />
-                인바디 지표 입력
+                건강한 멸치 탈출 프로젝트
               </CardTitle>
               <CardDescription>
-                현재 신체 상태를 입력해주세요
+                현재 신체 상태를 입력해주세요 (인바디 지표)
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -257,10 +257,10 @@ export default function Home() {
             <CardHeader>
               <CardTitle className="text-xl flex items-center gap-2">
                 <Target className="h-6 w-6" />
-                목표 설정
+                건강한 멸치 탈출 프로젝트
               </CardTitle>
               <CardDescription>
-                목표 체중과 키우고 싶은 부위를 선택하세요
+                목표 체중과 기간을 설정해주세요
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
