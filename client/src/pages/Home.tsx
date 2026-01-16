@@ -13,12 +13,13 @@ import { MealPlanSection } from "@/components/MealPlanSection";
 import { generateRoadmap } from "@/lib/calculations";
 import type { Gender, BodyMetrics, GoalSettings, RoadmapResult } from "@shared/schema";
 import { Activity, Dumbbell, Target, Sparkles, RotateCcw, AlertTriangle, Info, ChevronLeft, ChevronRight } from "lucide-react";
+import coverImage from "@assets/image_1768537211182.png";
 
 const STORAGE_KEY = "lean-body-roadmap-input";
 
-type Step = 1 | 2 | 3 | 4;
+type Step = 0 | 1 | 2 | 3 | 4;
 
-const STEP_TITLES: Record<Step, string> = {
+const STEP_TITLES: Record<Exclude<Step, 0>, string> = {
   1: "성별 선택",
   2: "인바디 지표",
   3: "목표 설정",
@@ -53,7 +54,7 @@ function saveToStorage(state: FormState) {
 export default function Home() {
   const savedState = loadFromStorage();
   
-  const [step, setStep] = useState<Step>(1);
+  const [step, setStep] = useState<Step>(0);
   const [gender, setGender] = useState<Gender | null>(savedState?.gender ?? null);
   const [bodyMetrics, setBodyMetrics] = useState<Partial<BodyMetrics>>(
     savedState?.bodyMetrics ?? {
@@ -156,7 +157,32 @@ export default function Home() {
     setTimeout(() => setStep(2), 300);
   };
 
-  const progressValue = step === 4 ? 100 : ((step - 1) / 3) * 100;
+  const progressValue = step === 0 ? 0 : step === 4 ? 100 : ((step - 1) / 3) * 100;
+
+  // Cover page (step 0)
+  if (step === 0) {
+    return (
+      <div 
+        className="min-h-screen bg-background flex flex-col items-center justify-center cursor-pointer"
+        onClick={() => setStep(1)}
+        data-testid="cover-page"
+      >
+        <div className="relative w-full max-w-md px-4">
+          <img 
+            src={coverImage} 
+            alt="건강한 멸치 탈출 프로젝트" 
+            className="w-full rounded-2xl shadow-2xl"
+          />
+          <div className="mt-8 text-center">
+            <h1 className="text-2xl font-bold mb-4">건강한 멸치 탈출 프로젝트</h1>
+            <p className="text-lg text-muted-foreground animate-pulse">
+              화면을 클릭하세요
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background">
@@ -170,7 +196,7 @@ export default function Home() {
               <div>
                 <h1 className="text-lg font-bold">건강한 멸치 탈출 프로젝트</h1>
                 <p className="text-xs text-muted-foreground">
-                  {STEP_TITLES[step]}
+                  {STEP_TITLES[step as Exclude<Step, 0>]}
                 </p>
               </div>
             </div>
