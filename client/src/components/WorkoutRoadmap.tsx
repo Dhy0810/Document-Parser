@@ -9,26 +9,28 @@ import { Badge } from "@/components/ui/badge";
 import type { WorkoutRoutine, Exercise } from "@shared/schema";
 import { Dumbbell, Clock, Info } from "lucide-react";
 
-import benchPressImg from "@assets/stock_images/bench_press_exercise_e9107ed9.jpg";
-import squatImg from "@assets/stock_images/barbell_squat_exerci_721ecfc0.jpg";
-import latPulldownImg from "@assets/stock_images/lat_pulldown_exercis_f181ce48.jpg";
-import shoulderPressImg from "@assets/stock_images/dumbbell_shoulder_pr_bb36acab.jpg";
-import barbellRowImg from "@assets/stock_images/barbell_row_exercise_e9045814.jpg";
-import bicepCurlImg from "@assets/stock_images/bicep_curl_dumbbell__3edf71dc.jpg";
-import legPressImg from "@assets/stock_images/leg_press_machine_ex_127ee668.jpg";
-import plankImg from "@assets/stock_images/plank_core_exercise__a819710b.jpg";
-import tricepPushdownImg from "@assets/stock_images/tricep_pushdown_cabl_b57c279e.jpg";
-import deadliftImg from "@assets/stock_images/deadlift_barbell_exe_f926b2fc.jpg";
-import inclinePressImg from "@assets/stock_images/incline_dumbbell_pre_97a48e5c.jpg";
-import cableFlyImg from "@assets/stock_images/cable_fly_chest_exer_2ccea3b8.jpg";
-import lateralRaiseImg from "@assets/stock_images/lateral_raise_dumbbe_699950c7.jpg";
-import legCurlImg from "@assets/stock_images/leg_curl_machine_ham_7c2b11bf.jpg";
-import dipsImg from "@assets/stock_images/dips_tricep_chest_ex_4468eb31.jpg";
-import seatedRowImg from "@assets/stock_images/seated_cable_row_bac_4afedb21.jpg";
-import facePullImg from "@assets/stock_images/face_pull_cable_exer_51e470ed.jpg";
-import legExtensionImg from "@assets/stock_images/leg_extension_machin_fbe7b16f.jpg";
-import cableCrunchImg from "@assets/stock_images/cable_crunch_abs_exe_ee3dac80.jpg";
-import defaultExerciseImg from "@assets/stock_images/dumbbell_exercise_fi_e41d2ea8.jpg";
+import benchPressImg from "@assets/generated_images/bench_press_anatomy_illustration.png";
+import squatImg from "@assets/generated_images/squat_anatomy_illustration.png";
+import latPulldownImg from "@assets/generated_images/lat_pulldown_anatomy_illustration.png";
+import shoulderPressImg from "@assets/generated_images/shoulder_press_anatomy_illustration.png";
+import barbellRowImg from "@assets/generated_images/barbell_row_anatomy_illustration.png";
+import bicepCurlImg from "@assets/generated_images/bicep_curl_anatomy_illustration.png";
+import legPressImg from "@assets/generated_images/leg_press_anatomy_illustration.png";
+import plankImg from "@assets/generated_images/plank_anatomy_illustration.png";
+import tricepPushdownImg from "@assets/generated_images/tricep_pushdown_anatomy_illustration.png";
+import deadliftImg from "@assets/generated_images/deadlift_anatomy_illustration.png";
+import inclinePressImg from "@assets/generated_images/incline_press_anatomy_illustration.png";
+import cableFlyImg from "@assets/generated_images/cable_fly_anatomy_illustration.png";
+import lateralRaiseImg from "@assets/generated_images/lateral_raise_anatomy_illustration.png";
+import legCurlImg from "@assets/generated_images/leg_curl_anatomy_illustration.png";
+import dipsImg from "@assets/generated_images/dips_anatomy_illustration.png";
+import seatedRowImg from "@assets/generated_images/seated_row_anatomy_illustration.png";
+import facePullImg from "@assets/generated_images/face_pull_anatomy_illustration.png";
+import legExtensionImg from "@assets/generated_images/leg_extension_anatomy_illustration.png";
+import cableCrunchImg from "@assets/generated_images/cable_crunch_anatomy_illustration.png";
+import legRaiseImg from "@assets/generated_images/leg_raise_anatomy_illustration.png";
+import shrugImg from "@assets/generated_images/shrug_anatomy_illustration.png";
+import defaultExerciseImg from "@assets/generated_images/default_exercise_anatomy_illustration.png";
 
 const exerciseImageMap: Record<string, string> = {
   "Bench Press": benchPressImg,
@@ -42,7 +44,7 @@ const exerciseImageMap: Record<string, string> = {
   "Overhead Press": shoulderPressImg,
   "Lateral Raise": lateralRaiseImg,
   "Rear Delt Fly": facePullImg,
-  "Shrug": shoulderPressImg,
+  "Shrug": shrugImg,
   "Squat": squatImg,
   "Leg Press": legPressImg,
   "Romanian Deadlift": deadliftImg,
@@ -54,7 +56,7 @@ const exerciseImageMap: Record<string, string> = {
   "Overhead Tricep Extension": tricepPushdownImg,
   "Plank": plankImg,
   "Cable Crunch": cableCrunchImg,
-  "Leg Raise": plankImg,
+  "Leg Raise": legRaiseImg,
   "Deadlift": deadliftImg,
   "Push-ups": benchPressImg,
   "Pull-ups": latPulldownImg,
@@ -81,11 +83,11 @@ function ExerciseCard({ exercise, index, testIdPrefix }: { exercise: Exercise; i
   
   return (
     <div className="flex items-start gap-3 py-3 border-b last:border-b-0" data-testid={testIdPrefix ? `${testIdPrefix}-exercise-${index}` : undefined}>
-      <div className="flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden bg-muted">
+      <div className="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden bg-white border">
         <img 
           src={exerciseImage} 
-          alt={`${exercise.nameKo} 운동 자세`}
-          className="w-full h-full object-cover"
+          alt={`${exercise.nameKo} 운동 자세 및 근육`}
+          className="w-full h-full object-contain"
           data-testid={testIdPrefix ? `${testIdPrefix}-exercise-image-${index}` : undefined}
         />
       </div>
@@ -129,6 +131,16 @@ export function WorkoutRoadmap({ routine }: WorkoutRoadmapProps) {
         <p className="text-sm text-muted-foreground">
           주 {routine.weeklyFrequency}회 루틴 • 점진적 과부하 (조금씩 무게/횟수 늘리기) 원칙 적용
         </p>
+        <div className="mt-2 flex items-center gap-4 text-xs">
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded-sm bg-blue-500" />
+            <span className="text-muted-foreground">주동근 (메인 근육)</span>
+          </div>
+          <div className="flex items-center gap-1">
+            <div className="w-3 h-3 rounded-sm bg-green-500" />
+            <span className="text-muted-foreground">협응근 (보조 근육)</span>
+          </div>
+        </div>
       </CardHeader>
       <CardContent>
         <div className="mb-4 p-3 bg-muted/50 rounded-lg">
