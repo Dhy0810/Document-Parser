@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
-import type { GoalSettings, MuscleGroup, Period } from "@shared/schema";
+import type { GoalSettings, MuscleGroup } from "@shared/schema";
 import { muscleGroupLabels } from "@shared/schema";
 import { AlertCircle, Plus, X } from "lucide-react";
 
@@ -16,7 +16,6 @@ interface GoalSettingsFormProps {
 }
 
 const ALL_MUSCLES: MuscleGroup[] = ["chest", "back", "shoulders", "legs", "glutes", "arms", "core"];
-const PERIODS: Period[] = [4, 8, 12];
 
 export function GoalSettingsForm({ value, onChange, currentWeight, disabled }: GoalSettingsFormProps) {
   const [customInput, setCustomInput] = useState("");
@@ -97,25 +96,24 @@ export function GoalSettingsForm({ value, onChange, currentWeight, disabled }: G
         )}
       </div>
 
-      <div className="space-y-3">
-        <Label className="text-sm font-medium">목표 기간</Label>
-        <div className="flex gap-2">
-          {PERIODS.map((period) => (
-            <Button
-              key={period}
-              type="button"
-              variant={value.period === period ? "default" : "outline"}
-              size="sm"
-              onClick={() => onChange({ ...value, period })}
-              disabled={disabled}
-              className="flex-1"
-              data-testid={`button-period-${period}`}
-            >
-              {period}주
-            </Button>
-          ))}
-        </div>
-        {currentWeight && value.targetWeight && value.period && value.targetWeight > currentWeight && (
+      <div className="space-y-2">
+        <Label htmlFor="period" className="text-sm font-medium">
+          목표 기간 (주)
+        </Label>
+        <Input
+          id="period"
+          type="number"
+          placeholder="8"
+          min={1}
+          value={value.period ?? ""}
+          onChange={(e) => {
+            const numValue = e.target.value === "" ? undefined : parseInt(e.target.value, 10);
+            onChange({ ...value, period: numValue });
+          }}
+          disabled={disabled}
+          data-testid="input-period"
+        />
+        {currentWeight && value.targetWeight && value.period && value.period > 0 && value.targetWeight > currentWeight && (
           <p className="text-xs text-muted-foreground">
             주당 목표 증량: {((value.targetWeight - currentWeight) / value.period).toFixed(2)}kg
           </p>

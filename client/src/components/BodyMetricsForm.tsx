@@ -40,16 +40,16 @@ export function BodyMetricsForm({ value, onChange, disabled }: BodyMetricsFormPr
     
     switch (field) {
       case "height":
-        if (val < 120 || val > 220) return "120~220cm 범위로 입력해주세요";
+        if (val <= 0) return "양수를 입력해주세요";
         break;
       case "weight":
-        if (val < 30 || val > 200) return "30~200kg 범위로 입력해주세요";
+        if (val <= 0) return "양수를 입력해주세요";
         break;
       case "bmi":
-        if (val < 10 || val > 45) return "10~45 범위로 입력해주세요";
+        if (val <= 0) return "양수를 입력해주세요";
         break;
       case "bodyFatPercentage":
-        if (val < 3 || val > 50) return "3~50% 범위로 입력해주세요";
+        if (val < 0 || val > 100) return "0~100% 범위로 입력해주세요";
         break;
     }
     return undefined;

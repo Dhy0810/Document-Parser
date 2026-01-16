@@ -30,7 +30,7 @@ export type MuscleGroup =
   | "arms" 
   | "core";
 
-export type Period = 4 | 8 | 12;
+export type Period = number;
 
 export interface BodyMetrics {
   height: number;
