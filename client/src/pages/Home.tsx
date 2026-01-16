@@ -17,13 +17,14 @@ import coverImage from "@assets/image_1768537211182.png";
 
 const STORAGE_KEY = "lean-body-roadmap-input";
 
-type Step = 0 | 1 | 2 | 3 | 4;
+type Step = 0 | 1 | 2 | 3 | 4 | 5;
 
 const STEP_TITLES: Record<Exclude<Step, 0>, string> = {
   1: "성별 선택",
   2: "인바디 지표",
   3: "목표 설정",
   4: "로드맵 제시",
+  5: "여정 시작",
 };
 
 interface FormState {
@@ -157,7 +158,7 @@ export default function Home() {
     setTimeout(() => setStep(2), 300);
   };
 
-  const progressValue = step === 0 ? 0 : step === 4 ? 100 : ((step - 1) / 3) * 100;
+  const progressValue = step === 0 ? 0 : step === 5 ? 100 : ((step - 1) / 4) * 100;
 
   // Cover page (step 0)
   if (step === 0) {
@@ -213,7 +214,8 @@ export default function Home() {
               <span className={step >= 1 ? "text-primary font-medium" : ""}>1. 성별</span>
               <span className={step >= 2 ? "text-primary font-medium" : ""}>2. 인바디</span>
               <span className={step >= 3 ? "text-primary font-medium" : ""}>3. 목표</span>
-              <span className={step >= 4 ? "text-primary font-medium" : ""}>4. 로드맵 제시</span>
+              <span className={step >= 4 ? "text-primary font-medium" : ""}>4. 로드맵</span>
+              <span className={step >= 5 ? "text-primary font-medium" : ""}>5. 시작</span>
             </div>
           </div>
         </div>
@@ -394,7 +396,78 @@ export default function Home() {
                 <RotateCcw className="h-4 w-4 mr-2" />
                 처음부터 다시
               </Button>
+              <Button
+                onClick={() => setStep(5)}
+                className="flex-1"
+                data-testid="button-start-journey"
+              >
+                <Sparkles className="h-4 w-4 mr-2" />
+                프로젝트 시작
+              </Button>
             </div>
+          </div>
+        )}
+
+        {step === 5 && (
+          <div className="space-y-6">
+            <Card data-testid="card-journey">
+              <CardHeader className="text-center">
+                <div className="mx-auto h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+                  <Dumbbell className="h-8 w-8 text-primary" />
+                </div>
+                <CardTitle className="text-2xl">여정 시작</CardTitle>
+                <CardDescription className="text-base">
+                  축하합니다! 건강한 멸치 탈출 프로젝트를 시작합니다.
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="bg-muted/50 rounded-lg p-6 space-y-4">
+                  <h3 className="font-semibold text-lg flex items-center gap-2">
+                    <Target className="h-5 w-5 text-primary" />
+                    오늘부터 시작하세요
+                  </h3>
+                  <ul className="space-y-3 text-sm text-muted-foreground">
+                    <li className="flex gap-2">
+                      <span className="text-primary font-bold">1.</span>
+                      로드맵에 따라 오늘의 운동을 시작하세요
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary font-bold">2.</span>
+                      식단 템플릿을 참고해 영양 섭취를 관리하세요
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary font-bold">3.</span>
+                      매주 체중을 기록하며 진행 상황을 확인하세요
+                    </li>
+                    <li className="flex gap-2">
+                      <span className="text-primary font-bold">4.</span>
+                      꾸준함이 가장 중요합니다. 화이팅!
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="flex gap-3 pt-4">
+                  <Button
+                    variant="outline"
+                    onClick={() => setStep(4)}
+                    className="flex-1"
+                    data-testid="button-view-roadmap"
+                  >
+                    <ChevronLeft className="h-4 w-4 mr-2" />
+                    로드맵 다시 보기
+                  </Button>
+                  <Button
+                    onClick={handleReset}
+                    variant="outline"
+                    className="flex-1"
+                    data-testid="button-new-project"
+                  >
+                    <RotateCcw className="h-4 w-4 mr-2" />
+                    새 프로젝트
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         )}
       </main>
