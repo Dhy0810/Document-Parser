@@ -1,8 +1,8 @@
-# Lean Body Mass Gain Roadmap
+# 건강한 멸치 탈출 프로젝트
 
 ## Overview
 
-A fitness application designed for naturally lean individuals seeking personalized workout and meal plans for muscle gain. Users input their body metrics (height, weight, BMI, body fat percentage), experience level, and goals to receive customized roadmaps including calorie/macro calculations, workout routines, and meal templates. The application features Korean language support as the primary interface.
+A fitness application (건강한 멸치 탈출 프로젝트) designed for naturally lean individuals seeking personalized workout and meal plans for muscle gain. Users input their body metrics (height, weight, BMI, body fat percentage), experience level, and goals to receive customized roadmaps including calorie/macro calculations, workout routines, and meal templates. The application features Korean language support as the primary interface.
 
 ## User Preferences
 

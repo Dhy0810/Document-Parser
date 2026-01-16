@@ -168,7 +168,7 @@ export default function Home() {
                 <Dumbbell className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <h1 className="text-lg font-bold">마른 체형 증량 로드맵</h1>
+                <h1 className="text-lg font-bold">건강한 멸치 탈출 프로젝트</h1>
                 <p className="text-xs text-muted-foreground">
                   {STEP_TITLES[step]}
                 </p>
