@@ -84,9 +84,6 @@ export function SummaryCards({ result }: SummaryCardsProps) {
           <div className="text-2xl font-bold" data-testid="text-weekly-frequency">주 {workoutSummary.weeklyFrequency}회</div>
           <div className="mt-2 space-y-1 text-sm text-muted-foreground">
             <p data-testid="text-split-type">분할: {workoutSummary.splitTypeKo}</p>
-            {workoutSummary.priorityMuscles.length > 0 && (
-              <p data-testid="text-priority-muscles">우선 부위: {workoutSummary.priorityMuscles.slice(0, 3).join(", ")}</p>
-            )}
           </div>
         </CardContent>
       </Card>

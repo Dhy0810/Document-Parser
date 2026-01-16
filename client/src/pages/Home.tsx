@@ -7,7 +7,7 @@ import { GenderSelector } from "@/components/GenderSelector";
 import { BodyMetricsForm } from "@/components/BodyMetricsForm";
 import { GoalSettingsForm } from "@/components/GoalSettingsForm";
 import { SummaryCards } from "@/components/SummaryCards";
-import { WeightProjectionChart, MacroDonutChart, MuscleRadarChart } from "@/components/Charts";
+import { WeightProjectionChart, MacroDonutChart } from "@/components/Charts";
 import { WorkoutRoadmap } from "@/components/WorkoutRoadmap";
 import { MealPlanSection } from "@/components/MealPlanSection";
 import { generateRoadmap } from "@/lib/calculations";
@@ -95,9 +95,7 @@ export default function Home() {
       goalSettings.targetWeight !== undefined &&
       goalSettings.targetWeight > (bodyMetrics.weight ?? 0) &&
       goalSettings.period !== undefined &&
-      goalSettings.period > 0 &&
-      goalSettings.targetMuscles !== undefined &&
-      goalSettings.targetMuscles.length > 0
+      goalSettings.period > 0
     );
   }, [goalSettings, bodyMetrics.weight]);
 
@@ -324,10 +322,7 @@ export default function Home() {
 
             <WeightProjectionChart data={result.weightProjection} />
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <MacroDonutChart macros={result.nutrition.macros} />
-              <MuscleRadarChart targetMuscles={result.workoutSummary.priorityMuscles} />
-            </div>
+            <MacroDonutChart macros={result.nutrition.macros} />
 
             <WorkoutRoadmap routine={result.workoutRoutine} />
 
